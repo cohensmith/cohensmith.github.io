@@ -220,9 +220,8 @@ footer{padding:24px max(5vw,16px) max(24px,env(safe-area-inset-bottom));color:va
   <section class="band contact solid" id="contact">
     <div class="wrap">
       <h2>Get in touch</h2>
-      <p>For CFO advisory, M&amp;A support or a second look at a model.</p>
-      <div class="btns"><a class="btn" href="#contact" id="em">Email</a><a class="btn ghost" href="#contact" id="li">LinkedIn</a></div>
-      <p class="note">Contact links get added before this page is shared.</p>
+      <p>For CFO advisory, M&amp;A support or a second look at a model, the best way to reach me is LinkedIn.</p>
+      <div class="btns"><a class="btn" href="https://www.linkedin.com/in/cohen-smith-73b10aaa" target="_blank" rel="noopener">Connect on LinkedIn</a></div>
       <div class="srcs">Sources
         <ol>
           <li><a href="https://www.sec.gov/Archives/edgar/data/1618921/000119312524237203/d870298dex991.htm">Walgreens Boots Alliance, fiscal 2024 earnings release (SEC Form 8-K)</a></li>
@@ -283,7 +282,6 @@ $('prev').onclick=()=>go(cur()-1);$('next').onclick=()=>go(cur()+1);
 dots.forEach((d,k)=>d.onclick=()=>go(k));
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
 sync();
-['em','li'].forEach(id=>$(id).addEventListener('click',e=>e.preventDefault()));
 
 /* ---- scroll measurement ---- */
 const secs={};document.querySelectorAll('[data-s]').forEach(s=>secs[s.dataset.s]=s);
