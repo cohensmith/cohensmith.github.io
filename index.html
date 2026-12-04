@@ -38,6 +38,7 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .hero{min-height:100svh;display:grid;align-content:end;padding-bottom:clamp(48px,10vh,112px)}
 .who{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
+.who.xh{gap:16px;margin-bottom:6px}.who.xh .face{width:56px;height:56px}.who.xh h2{margin:0}
 .face{flex:none;width:clamp(52px,6vw,80px);height:clamp(52px,6vw,80px);border-radius:50%;object-fit:cover;border:1px solid var(--line);box-shadow:0 0 0 3px #000,0 0 0 4px rgba(196,164,124,.4)}
 .hero h1{font-size:clamp(52px,9vw,112px);line-height:.98;letter-spacing:-.04em}
 .meta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);max-width:1100px}
@@ -211,7 +212,7 @@ html.lock{overflow:hidden}
 </nav>
 <main id="top">
   <section class="band hero">
-    <div class="who"><img class="face" src="headshot.jpg" alt="Cohen Smith" width="80" height="80" decoding="async"><h1>Cohen Smith</h1></div>
+    <div class="who"><h1>Cohen Smith</h1></div>
     <div class="meta">
       <p class="role"><b>I work where financial analysis meets economics, and I build AI tools that get to the answer faster.</b></p>
       <ul class="skills"><li>Financial analysis</li><li>Economics</li><li>Modeling in Excel</li><li>AI tools built on Claude</li></ul>
@@ -275,7 +276,7 @@ html.lock{overflow:hidden}
 
   <section class="band work solid" id="work">
     <div class="wrap">
-      <h2>Experience</h2>
+      <div class="who xh"><img class="face" src="headshot.jpg" alt="Cohen Smith" width="64" height="64" loading="lazy" decoding="async"><h2>Experience</h2></div>
       <div class="grid">
         <div class="card">
           <div class="job"><h3>Stout</h3><span class="when">Since June 2026</span><span class="title">Associate, CFO Advisory</span><p>Financial analysis for CFO advisory engagements.</p></div>
@@ -283,7 +284,7 @@ html.lock{overflow:hidden}
         </div>
         <div class="card">
           <h3 class="t">Education</h3>
-          <ul><li>B.A., Economics<span>University of Manitoba</span></li></ul>
+          <ul><li>B.A., Economics<span>University of Manitoba, with a minor in Classical History</span></li></ul>
           <h3 class="t" style="margin-top:20px">Working on</h3>
           <ul><li><a href="#read">Walgreens and VillageMD case study<span>Read the full teardown, from rationale to write-down</span></a></li><li>CFA Program<span>Studying for Level I</span></li></ul>
         </div>
