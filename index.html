@@ -7,7 +7,7 @@
 <title>Cohen Smith Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE a finance professional's site: calm, exact, modern, nothing borrowed from a big-tech brand
@@ -20,17 +20,28 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:radial-gradient(70% 50% at 85% 0%,rgba(196,164,124,.10) 0%,rgba(0,0,0,0) 70%) no-repeat,var(--bg);color:var(--ink);font:16px/1.6 "Google Sans","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(70% 50% at 85% 0%,rgba(196,164,124,.10) 0%,rgba(0,0,0,0) 70%) no-repeat,var(--bg);color:var(--ink);font:480 16px/1.6 "Google Sans","Segoe UI",Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
 main,nav,footer{position:relative;z-index:1}
-h1,h2,h3{font-weight:400;letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance}
+h1,h2,h3{font-weight:480;letter-spacing:-.025em;line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}
 a{color:var(--ac)}
 nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px,env(safe-area-inset-right));padding-top:max(8px,env(safe-area-inset-top));background:rgba(0,0,0,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:5}
-.mark{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;color:var(--ink);text-decoration:none;flex:none;white-space:nowrap;letter-spacing:-.01em}
-.cs{width:30px;height:30px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:3px;font-size:12px;font-weight:500;letter-spacing:.02em;position:relative}
+.mark{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none;flex:none;white-space:nowrap;letter-spacing:-.01em}
+.cs{width:30px;height:30px;display:grid;place-items:center;border:1.5px solid var(--ink);border-radius:3px;font-size:12px;font-weight:600;letter-spacing:.02em;position:relative}
 .cs::after{content:"";position:absolute;right:3px;bottom:3px;width:5px;height:5px;background:var(--ac)}
 .links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.cosw{display:flex;gap:4px;flex:none;margin-left:auto;padding:3px;border:1px solid var(--line);border-radius:999px;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.cosw+.links{margin-left:0}
+.inmod .cosw{opacity:1;visibility:visible;transition:opacity .3s}
+.cosw button{min-height:32px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--dim);font:600 13px "Google Sans","Segoe UI",Roboto,sans-serif;cursor:pointer;transition:color .2s,background .2s}
+.cosw button:hover{color:var(--ink)}
+.cosw button[aria-pressed="true"]{background:var(--ac);color:#000}
+.cosw button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pin .stage{touch-action:pan-y}
+.cohint{display:none;font-size:13px;color:var(--dim);margin-top:10px}
+@media(hover:none) and (pointer:coarse){.cohint{display:block}}
+@media(max-width:760px){.cosw{position:absolute;right:max(5vw,16px);pointer-events:none}.inmod .cosw{pointer-events:auto}.inmod .links{opacity:0;pointer-events:none}.links{transition:opacity .3s}}
 .links::-webkit-scrollbar{display:none}
 .links a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;padding:0 12px;min-height:44px;display:flex;align-items:center;box-shadow:inset 0 -2px 0 transparent;transition:color .2s,box-shadow .2s}
 .links a:hover{color:var(--ink)}
@@ -43,7 +54,7 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .hero h1{font-size:clamp(52px,9vw,112px);line-height:.98;letter-spacing:-.04em}
 .meta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);max-width:1100px}
 .hero .role{font-size:clamp(17px,1.8vw,20px);color:var(--dim)}
-.hero .role b{font-weight:500;color:var(--ink)}
+.hero .role b{font-weight:600;color:var(--ink)}
 .skills{list-style:none;margin:0;padding:0;font-size:15px}
 .skills li{padding:8px 0;border-bottom:1px solid var(--line)}
 .skills li span{color:var(--dim)}
@@ -53,25 +64,25 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .pin{position:relative;height:240vh}
 .stage{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:80px max(5vw,16px) 24px}
 .panel{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:28px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.eyebrow{font-size:14px;font-weight:500;color:var(--ac);margin-bottom:8px}
+.eyebrow{font-size:14px;font-weight:600;color:var(--ac);margin-bottom:8px}
 .panel h2{font-size:clamp(24px,2.6vw,32px)}
 .panel>p{color:var(--dim);margin-top:10px}
 .rows{margin-top:16px;border-top:1px solid var(--ink)}
 .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--dim);transition:opacity .3s}
-.row b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .row b.neg{color:var(--neg)}
 .row.off{opacity:.3}
 .key{width:12px;height:3px}
 .yrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
-.yrs span{font-size:13px;font-weight:500;text-align:center;padding:6px 0;color:var(--dim);border-bottom:2px solid var(--line);transition:all .3s}
+.yrs span{font-size:13px;font-weight:600;text-align:center;padding:6px 0;color:var(--dim);border-bottom:2px solid var(--line);transition:all .3s}
 .yrs span.on{color:var(--ink);border-color:var(--ac)}
 .big{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;padding:12px 14px;border-radius:4px;background:var(--tint);transition:opacity .4s}
 .big span{font-size:14px;color:var(--dim)}
-.big b{font-weight:500;font-size:22px;white-space:nowrap;letter-spacing:-.02em}
+.big b{font-weight:600;font-size:22px;white-space:nowrap;letter-spacing:-.02em}
 .big.wait{opacity:.35}
 .note{font-size:13px;color:var(--dim);margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px}
-.steps span{font-size:13px;font-weight:500;padding:6px 0;text-align:center;color:var(--dim);border-bottom:2px solid var(--line);transition:all .3s}
+.steps span{font-size:13px;font-weight:600;padding:6px 0;text-align:center;color:var(--dim);border-bottom:2px solid var(--line);transition:all .3s}
 .steps span.on{color:var(--ink);border-color:var(--ac)}
 .case{min-height:100svh;display:grid;align-content:center;gap:24px;background:rgba(0,0,0,.9)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;max-width:1240px;width:100%;margin:0 auto}
@@ -81,12 +92,12 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;border:1px solid var(--line);background:linear-gradient(135deg,#1c1c1e 0%,#1c1c1e 60%,var(--tint) 100%)}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;min-height:clamp(380px,44vw,580px);padding:clamp(24px,5vw,64px) clamp(24px,7vw,96px);display:grid;align-content:space-between;gap:18px}
-.slide .tag{font-size:14px;font-weight:500;color:var(--ac)}
+.slide .tag{font-size:14px;font-weight:600;color:var(--ac)}
 .slide h3{font-size:clamp(26px,3.6vw,46px);max-width:16em;letter-spacing:-.03em}
 .slide p{color:var(--dim);max-width:40em;font-size:clamp(15px,1.5vw,18px)}
 .slide .src{font-size:13px;color:var(--dim)}
 .figs{display:flex;flex-wrap:wrap;gap:16px 48px;padding-top:18px;border-top:1px solid var(--line)}
-.figs b{display:block;font-weight:400;font-size:clamp(28px,3.6vw,44px);color:var(--ink);white-space:nowrap;line-height:1.1;letter-spacing:-.03em}
+.figs b{display:block;font-weight:480;font-size:clamp(28px,3.6vw,44px);color:var(--ink);white-space:nowrap;line-height:1.1;letter-spacing:-.03em}
 .figs span{font-size:14px;color:var(--dim)}
 .figs .neg b{color:var(--neg)}
 .arrow{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:4px;border:1px solid #3a3a3c;background:#1c1c1e;color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
@@ -101,7 +112,7 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .dots button.on::after{background:var(--ac)}
 .count{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
 .memo{margin-top:16px;border-top:1px solid var(--ink);padding-top:12px;font-size:14px;color:var(--dim)}
-.memo b{color:var(--ink);font-weight:500}
+.memo b{color:var(--ink);font-weight:600}
 .memo p+p{margin-top:8px}
 .wrap{max-width:1240px;margin:0 auto}
 .solid{background:var(--bg)}
@@ -109,18 +120,18 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;margin-top:32px;border-top:1px solid var(--ink);padding-top:8px}
 .job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:20px 0;border-bottom:1px solid var(--line)}
 .job:last-child{border-bottom:0}
-.job h3{font-size:22px;font-weight:400}
+.job h3{font-size:22px;font-weight:480}
 .job .when{font-size:14px;color:var(--dim);white-space:nowrap}
-.job .title{grid-column:1/-1;font-size:15px;font-weight:500;color:var(--ac)}
+.job .title{grid-column:1/-1;font-size:15px;font-weight:600;color:var(--ac)}
 .job p{grid-column:1/-1;color:var(--dim);font-size:15px}
 .card{padding-top:12px}
-.card h3.t{font-size:14px;font-weight:500;color:var(--dim);margin:8px 0 4px}
+.card h3.t{font-size:14px;font-weight:600;color:var(--dim);margin:8px 0 4px}
 .card ul{margin:0;padding:0;list-style:none}
 .card li{padding:10px 0;border-bottom:1px solid var(--line);font-size:17px}
 .card li span{display:block;color:var(--dim);font-size:14px}
 .contact p{color:var(--dim);margin-top:14px;max-width:32em;font-size:18px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{min-height:48px;padding:0 24px;border-radius:4px;border:1px solid var(--ac);color:#000;background:var(--ac);display:inline-flex;align-items:center;font:500 15px "Google Sans","Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer}
+.btn{min-height:48px;padding:0 24px;border-radius:4px;border:1px solid var(--ac);color:#000;background:var(--ac);display:inline-flex;align-items:center;font:600 15px "Google Sans","Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer}
 .btn.ghost{border-color:var(--ink);background:transparent;color:var(--ink)}
 .srcs{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
 .srcs ol{margin:8px 0 0;padding-left:20px}
@@ -131,18 +142,18 @@ html.lock{overflow:hidden}
 .reader.open{transform:none;opacity:1;visibility:visible;transition:transform .6s cubic-bezier(.2,.7,.1,1),opacity .3s}
 .rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);padding-top:max(8px,env(safe-area-inset-top));background:rgba(0,0,0,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .rbar .t{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.close{margin-left:auto;flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:4px;background:#1c1c1e;color:var(--ink);font:500 14px "Google Sans","Segoe UI",Roboto,sans-serif;cursor:pointer}
+.close{margin-left:auto;flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:4px;background:#1c1c1e;color:var(--ink);font:600 14px "Google Sans","Segoe UI",Roboto,sans-serif;cursor:pointer}
 .close:hover{border-color:var(--ink)}
 .close:focus-visible,.toc a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
 .rwrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
 .rhero{padding:clamp(56px,10vw,128px) 0 40px;border-bottom:1px solid var(--line)}
-.rhero h1{font-size:clamp(44px,7.5vw,96px);font-weight:400;line-height:1;letter-spacing:-.045em;margin-top:10px}
+.rhero h1{font-size:clamp(44px,7.5vw,96px);font-weight:480;line-height:1;letter-spacing:-.045em;margin-top:10px}
 .dek{font-size:clamp(18px,2vw,24px);color:var(--dim);max-width:30em;margin-top:22px;line-height:1.45}
-.by{margin-top:28px;font-size:14px;color:var(--dim)}.by b{color:var(--ink);font-weight:500}
+.by{margin-top:28px;font-size:14px;color:var(--dim)}.by b{color:var(--ink);font-weight:600}
 .kfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
 .kfig.three{grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 0;margin-top:20px;border-top:1px solid var(--line)}
-.kfig b{display:block;font-size:clamp(28px,3.6vw,44px);font-weight:400;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.kfig b{display:block;font-size:clamp(28px,3.6vw,44px);font-weight:480;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
 .kfig.three b{font-size:clamp(24px,3vw,34px)}
 .kfig .neg b{color:var(--neg)}.kfig span{display:block;font-size:14px;color:var(--dim);margin-top:4px}
 .rbody{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;padding:56px 0 64px}
@@ -153,35 +164,35 @@ html.lock{overflow:hidden}
 .rart{max-width:720px}
 .rart>section{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--line);scroll-margin-top:84px}
 .rart>section:last-child{border:0;margin-bottom:0}
-.part{font-size:14px;font-weight:500;color:var(--ac)}
+.part{font-size:14px;font-weight:600;color:var(--ac)}
 .rart h2{font-size:clamp(28px,3.4vw,42px);margin:8px 0 22px}
-.rart h3{font-size:19px;font-weight:500;margin:32px 0 6px;letter-spacing:-.01em}
+.rart h3{font-size:19px;font-weight:600;margin:32px 0 6px;letter-spacing:-.01em}
 .rart p,.rart ul{color:#d6d1c8;font-size:17px;line-height:1.7}
 .rart p{margin-top:12px}
 .rart ul{margin:10px 0 0;padding-left:20px}.rart li{margin:7px 0}.rart li::marker{color:var(--ac)}
-.rart li b,.rart p b{color:var(--ink);font-weight:500}
+.rart li b,.rart p b{color:var(--ink);font-weight:600}
 .short{background:#1c1c1e;border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:4px;padding:18px 22px;font-size:19px;line-height:1.55;color:var(--ink)}
-.short span{display:block;color:var(--ac);font-size:13px;font-weight:500;margin-bottom:6px}
-.q{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:16px;line-height:1.6}.q b{color:var(--ink);font-weight:500}
+.short span{display:block;color:var(--ac);font-size:13px;font-weight:600;margin-bottom:6px}
+.q{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:16px;line-height:1.6}.q b{color:var(--ink);font-weight:600}
 .tl{list-style:none;padding:0;margin:24px 0 0;border-left:1px solid var(--line)}
 .tl li{position:relative;padding:0 0 20px 24px;margin:0;color:#d6d1c8;font-size:16px;line-height:1.55}
 .tl li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;background:var(--ac)}
 .tl li.neg::before{background:var(--neg)}
-.tl time{display:block;font-size:13px;font-weight:500;color:var(--dim);margin-bottom:2px}
+.tl time{display:block;font-size:13px;font-weight:600;color:var(--dim);margin-bottom:2px}
 .cap{margin-top:22px;border-top:1px solid var(--ink)}
 .cap div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--dim)}
 .cap i{display:block;height:10px;background:var(--ac);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.1,1) .15s}
 .cap div:nth-child(3) i{background:var(--ac2)}
 .in .cap i,.cap.in i{transform:scaleX(var(--w))}
-.cap b{color:var(--ink);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.cap b{color:var(--ink);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .vs div{background:#1c1c1e;border:1px solid var(--line);border-radius:4px;padding:18px}
-.vs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.vs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:480;letter-spacing:-.03em;line-height:1.1}
 .vs .neg b{color:var(--neg)}.vs span{display:block;font-size:14px;color:var(--dim);margin-top:6px}
 .lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:l}
 .lessons div{background:#1c1c1e;border:1px solid var(--line);border-radius:4px;padding:20px;counter-increment:l}
-.lessons div::before{content:counter(l,decimal-leading-zero);display:block;font-size:13px;font-weight:500;color:var(--ac);margin-bottom:10px}
-.lessons b{display:block;color:var(--ink);font-weight:500;font-size:17px;line-height:1.35}
+.lessons div::before{content:counter(l,decimal-leading-zero);display:block;font-size:13px;font-weight:600;color:var(--ac);margin-bottom:10px}
+.lessons b{display:block;color:var(--ink);font-weight:600;font-size:17px;line-height:1.35}
 .lessons p{font-size:15px;line-height:1.6;color:var(--dim);margin-top:8px}
 .take{margin-top:28px;font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:var(--ink);letter-spacing:-.015em}
 .rsrc{padding:32px 0 max(48px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
@@ -192,7 +203,7 @@ html.lock{overflow:hidden}
 .head .btn{margin-top:16px}
 .ctabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:1240px;width:100%;margin:22px auto 14px}
 .ctabs::-webkit-scrollbar{display:none}
-.ctabs button,.ctabs a{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--dim);font:500 14px "Google Sans","Segoe UI",Roboto,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
+.ctabs button,.ctabs a{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--dim);font:600 14px "Google Sans","Segoe UI",Roboto,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap;transition:color .2s,background .2s,border-color .2s}
 .ctabs button:hover,.ctabs a:hover{color:var(--ink);border-color:var(--dim)}
 .ctabs .on,.ctabs .on:hover{color:#000;background:var(--ac);border-color:var(--ac)}
 .ctabs button:focus-visible,.ctabs a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
@@ -202,7 +213,7 @@ html.lock{overflow:hidden}
 @media(hover:none) and (pointer:coarse){.swipe{display:block}}
 .cap.pl div i{background:var(--ac)}.cap.pl div.neg i{background:var(--neg)}.cap.pl div.neg b{color:var(--neg)}
 .rnext{display:block;margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:4px;background:#1c1c1e;color:var(--dim);font-size:14px;text-decoration:none}
-.rnext b{display:block;color:var(--ink);font-weight:500;font-size:19px;margin-top:4px}
+.rnext b{display:block;color:var(--ink);font-weight:600;font-size:19px;margin-top:4px}
 .rnext:hover b{color:var(--ac)}
 .slide .btn{justify-self:start}
 .card li a{color:var(--ink);text-decoration:none;display:block}
@@ -220,6 +231,7 @@ html.lock{overflow:hidden}
 <canvas id="gl" aria-hidden="true"></canvas>
 <nav>
   <a class="mark" href="#top" aria-label="Cohen Smith, back to top"><span class="cs">CS</span><span class="nm">Cohen Smith</span></a>
+  <div class="cosw" id="cosw" role="group" aria-label="Company shown in the modeling panels"><button type="button" data-co="0" aria-pressed="true">Walgreens</button><button type="button" data-co="1" aria-pressed="false">Disney</button></div>
   <div class="links">
     <a href="#model">Modeling</a><a href="#deals">Deals</a><a href="#data">Data</a><a href="#case">Case studies</a><a href="#clients">Clients</a><a href="#work">Experience</a>
   </div>
@@ -237,23 +249,24 @@ html.lock{overflow:hidden}
   <section class="pin" id="model" data-s="model">
     <div class="stage"><div class="panel">
       <div class="eyebrow">Valuation and financial modeling</div>
-      <h2>Walgreens, before and after VillageMD</h2>
-      <p class="hide-s">Four years of reported results, built year by year. Revenue kept growing while operating income fell below the line.</p>
+      <h2 id="mh">Walgreens, before and after VillageMD</h2>
+      <p class="hide-s" id="mp">Four years of reported results, built year by year. Revenue kept growing while operating income fell below the line.</p>
       <div class="yrs" id="yrs"></div>
       <div class="rows" id="mrows"></div>
       <div class="big wait" id="ev"><span>VillageMD write-down to WBA, Q2 FY24</span><b>$5.8B</b></div>
-      <p class="note">Fiscal years end Aug 31. $ in billions. Source 1, 2.</p>
+      <p class="note" id="mn">Fiscal years end Aug 31. $ in billions. Source 1, 2.</p>
+      <p class="cohint" id="mhint">Swipe sideways to switch between Walgreens and Disney.</p>
     </div></div>
   </section>
 
   <section class="pin" id="deals" data-s="deals">
     <div class="stage"><div class="panel">
       <div class="eyebrow">Deal and transaction analysis</div>
-      <h2>From a $14.1B loss to $2.6B adjusted</h2>
-      <p class="hide-s">The quality-of-earnings question on every deal: what does the business earn once one-time items come out? Walgreens' own FY2024 bridge.</p>
+      <h2 id="dh">From a $14.1B loss to $2.6B adjusted</h2>
+      <p class="hide-s" id="dp">The quality-of-earnings question on every deal: what does the business earn once one-time items come out? Walgreens' own FY2024 bridge.</p>
       <div class="rows" id="brows"></div>
       <div class="big wait" id="px"><span>Total adjustments</span><b>$16.7B</b></div>
-      <p class="note">FY2024, $ in billions, rounded. Other combines Cencora equity earnings and LIFO. Source 1.</p>
+      <p class="note" id="dn">FY2024, $ in billions, rounded. Other combines Cencora equity earnings and LIFO. Source 1.</p>
     </div></div>
   </section>
 
@@ -284,9 +297,9 @@ html.lock{overflow:hidden}
     <div class="stage"><div class="panel">
       <div class="eyebrow">Client-facing communication</div>
       <h2>Lead with the answer</h2>
-      <p>A CFO in the middle of a deal needs the conclusion, the few numbers behind it and the next question. Here is Walgreens' FY2024 in that form.</p>
-      <div class="memo"><p><b>Bottom line:</b> the core business still earned $2.6B on an adjusted basis, despite a $14.1B GAAP operating loss.</p><p><b>Why:</b> $13.4B of impairments, most of it VillageMD goodwill, explain nearly all of the gap.</p><p><b>Next question:</b> what is left on the balance sheet from past deals, and what would it take to write it down?</p></div>
-      <p class="note">Written from source 1.</p>
+      <p id="cmp">A CFO in the middle of a deal needs the conclusion, the few numbers behind it and the next question. Here is Walgreens' FY2024 in that form.</p>
+      <div class="memo" id="memo"><p><b>Bottom line:</b> the core business still earned $2.6B on an adjusted basis, despite a $14.1B GAAP operating loss.</p><p><b>Why:</b> $13.4B of impairments, most of it VillageMD goodwill, explain nearly all of the gap.</p><p><b>Next question:</b> what is left on the balance sheet from past deals, and what would it take to write it down?</p></div>
+      <p class="note" id="cmn">Written from source 1.</p>
     </div></div>
   </section>
 
@@ -319,6 +332,8 @@ html.lock{overflow:hidden}
           <li><a href="https://www.sec.gov/Archives/edgar/data/1618921/000119312522261830/d562346dex991.htm">Walgreens Boots Alliance, fiscal 2022 earnings release (SEC Form 8-K)</a></li>
           <li><a href="https://www.healthcaredive.com/news/walgreens-doubles-stake-in-provider-network-villagemd-with-52b-investment/608229/">Healthcare Dive, Walgreens doubles stake in VillageMD with $5.2B investment</a></li>
           <li><a href="https://www.cnbc.com/2022/11/07/walgreens-backed-villagemd-to-buy-summit-health-in-9-billion-deal.html">CNBC, Walgreens-backed VillageMD to buy Summit Health in $9 billion deal</a></li>
+          <li><a href="https://www.sec.gov/Archives/edgar/data/1744489/000174448923000213/fy2023_q4xprxex991.htm">The Walt Disney Company, fiscal 2023 earnings release (SEC Form 8-K)</a></li>
+          <li><a href="https://investors.thewaltdisneycompany.com/news/news-details/2025/The-Walt-Disney-Company-Reports-Fourth-Quarter-and-Full-Year-Earnings-for-Fiscal-2025/default.aspx">The Walt Disney Company, fiscal 2025 earnings release</a></li>
         </ol>
       </div>
     </div>
@@ -745,21 +760,58 @@ const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const ease=t=>1-(1-t)**3;
 const fb=v=>v===null?'n/a':(v<0?'−':'')+'$'+Math.abs(v).toFixed(1)+'B';
 
-/* ---- Walgreens Boots Alliance, reported, $B (sources 1, 2) ---- */
-const YR=['FY21','FY22','FY23','FY24'];
-const MET=[
- ['Total sales',[132.509,132.703,139.081,147.658],'#c4a47c',3.6/147.658],
- ['U.S. Healthcare sales',[null,1.795,6.570,8.345],'#8f9d6e',3.0/8.345],
- ['Operating income',[2.342,1.387,-6.882,-14.076],'#7f93ad',3.0/14.076],
- ['Net earnings to WBA',[2.542,4.337,-3.080,-8.636],'#a89f91',3.0/14.076]];
-$('yrs').innerHTML=YR.map(y=>`<span>${y}</span>`).join('');
-$('mrows').innerHTML=MET.map(m=>`<div class="row"><i class="key" style="background:${m[2]}"></i><span>${m[0]}</span><b></b></div>`).join('');
-
-/* ---- FY2024 operating loss to adjusted operating income, $B (source 1) ---- */
-const BR=[['Operating loss (GAAP)',-14.076,'t'],['Impairments',13.422,'p'],['Acquisition amortization',1.075,'p'],['Transformational costs',0.891,'p'],['Legal accruals and settlements',0.561,'p'],['Acquisition-related costs',0.542,'p'],['Other',0.209,'p']];
-const adj=BR.reduce((s,b)=>s+b[1],0);BR.push(['Adjusted operating income',adj,'t']);
+/* ---- two companies for the modeling panels: Walgreens (sources 1, 2) and Disney (sources 5, 6), reported, $B ---- */
 const BC={t:'#c4a47c',p:'#8f9d6e',n:'#c0715a'};
-$('brows').innerHTML=BR.map(b=>`<div class="row off"><i class="key" style="background:${b[2]==='t'&&b[1]<0?'#c0715a':BC[b[2]]}"></i><span>${b[0]}</span><b class="${b[1]<0?'neg':''}">${b[2]==='t'?fb(b[1]):'+'+fb(b[1])}</b></div>`).join('');
+const COS=[
+ {n:'Walgreens',yr:['FY21','FY22','FY23','FY24'],
+  met:[['Total sales',[132.509,132.703,139.081,147.658],'#c4a47c',3.6/147.658],
+   ['U.S. Healthcare sales',[null,1.795,6.570,8.345],'#8f9d6e',3.0/8.345],
+   ['Operating income',[2.342,1.387,-6.882,-14.076],'#7f93ad',3.0/14.076],
+   ['Net earnings to WBA',[2.542,4.337,-3.080,-8.636],'#a89f91',3.0/14.076]],
+  mh:'Walgreens, before and after VillageMD',mp:'Four years of reported results, built year by year. Revenue kept growing while operating income fell below the line.',
+  ev:['VillageMD write-down to WBA, Q2 FY24','$5.8B'],mn:'Fiscal years end Aug 31. $ in billions. Source 1, 2.',
+  br:[['Operating loss (GAAP)',-14.076,'t'],['Impairments',13.422,'p'],['Acquisition amortization',1.075,'p'],['Transformational costs',0.891,'p'],['Legal accruals and settlements',0.561,'p'],['Acquisition-related costs',0.542,'p'],['Other',0.209,'p']],
+  bt:'Adjusted operating income',bh:3.4/14.076,
+  dh:'From a $14.1B loss to $2.6B adjusted',dp:"The quality-of-earnings question on every deal: what does the business earn once one-time items come out? Walgreens' own FY2024 bridge.",
+  px:['Total adjustments','$16.7B'],dn:'FY2024, $ in billions, rounded. Other combines Cencora equity earnings and LIFO. Source 1.',
+  cmp:"A CFO in the middle of a deal needs the conclusion, the few numbers behind it and the next question. Here is Walgreens' FY2024 in that form.",
+  memo:'<p><b>Bottom line:</b> the core business still earned $2.6B on an adjusted basis, despite a $14.1B GAAP operating loss.</p><p><b>Why:</b> $13.4B of impairments, most of it VillageMD goodwill, explain nearly all of the gap.</p><p><b>Next question:</b> what is left on the balance sheet from past deals, and what would it take to write it down?</p>',
+  cmn:'Written from source 1.'},
+ {n:'Disney',yr:['FY22','FY23','FY24','FY25'],
+  met:[['Revenues',[82.722,88.898,91.361,94.425],'#c4a47c',3.6/94.425],
+   ['Streaming operating income',[-3.424,-2.496,0.143,1.327],'#8f9d6e',2.6/3.424],
+   ['Net income to Disney',[3.145,2.354,4.972,12.404],'#a89f91',3.0/12.404]],
+  mh:'Disney, through its streaming bet',mp:'Four years of reported results, built year by year. Revenue grew every year while streaming went from deep losses to profit.',
+  ev:['First full-year streaming profit, FY24','$143M'],mn:'Fiscal years end around Sept 30. $ in billions. Streaming is Entertainment Direct-to-Consumer. Source 5, 6.',
+  br:[['Streaming operating loss, FY22',-3.424,'t'],['Better in FY23',0.928,'p'],['Better in FY24',2.639,'p'],['Better in FY25',1.184,'p']],
+  bt:'Streaming operating income, FY25',bh:3.0/3.424,
+  dh:'From a $3.4B streaming loss to a $1.3B profit',dp:"The payback question on every growth investment: how long until it earns its keep? Disney's streaming results, year over year.",
+  px:['Swing, FY22 to FY25','+$4.8B'],dn:'Entertainment Direct-to-Consumer, $ in billions, rounded. Source 5, 6.',
+  cmp:"A CFO in the middle of a deal needs the conclusion, the few numbers behind it and the next question. Here is Disney's streaming turnaround in that form.",
+  memo:'<p><b>Bottom line:</b> streaming went from a $3.4B operating loss in FY2022 to a $1.3B profit in FY2025.</p><p><b>Why:</b> higher prices, an ad-supported tier and cost cuts, on a subscriber base won with a low launch price.</p><p><b>Next question:</b> with subscriber counts no longer reported, which numbers will show whether growth holds?</p>',
+  cmn:'Written from sources 5 and 6, and the Disney+ case study.'}];
+COS.forEach(c=>{const t=c.br.reduce((a,b)=>a+b[1],0);c.br.push([c.bt,t,'t'])});
+let co=0,MET=COS[0].met,BR=COS[0].br;
+const bcol=b=>b[2]==='t'&&b[1]<0?'#c0715a':BC[b[2]];
+const fbr=b=>b[2]==='t'?fb(b[1]):'+'+fb(b[1]);
+function paint(){const c=COS[co];MET=c.met;BR=c.br;
+  $('yrs').innerHTML=c.yr.map(y=>`<span>${y}</span>`).join('');
+  $('mrows').innerHTML=MET.map(m=>`<div class="row"><i class="key" style="background:${m[2]}"></i><span>${m[0]}</span><b></b></div>`).join('');
+  $('brows').innerHTML=BR.map(b=>`<div class="row off"><i class="key" style="background:${bcol(b)}"></i><span>${b[0]}</span><b class="${b[1]<0?'neg':''}">${fbr(b)}</b></div>`).join('');
+  for(const k of ['mh','mp','mn','dh','dp','dn','cmp','cmn'])$(k).textContent=c[k];
+  $('memo').innerHTML=c.memo;
+  $('ev').children[0].textContent=c.ev[0];$('ev').children[1].textContent=c.ev[1];
+  $('px').children[0].textContent=c.px[0];$('px').children[1].textContent=c.px[1];
+  $('mhint').textContent=co===0?'Swipe sideways to see Disney.':'Swipe sideways to go back to Walgreens.';
+  document.querySelectorAll('#cosw button').forEach((b,k)=>b.setAttribute('aria-pressed',k===co?'true':'false'))}
+function setCo(k){k=cl(k,0,COS.length-1);if(k===co)return;co=k;paint();if(typeof readScroll==='function')readScroll()}
+paint();
+document.querySelectorAll('#cosw button').forEach(b=>b.onclick=()=>setCo(+b.dataset.co));
+/* sideways swipe over the modeling panels switches company; vertical scrolling is left alone */
+{let x0=0,y0=0,t0=0,ok=false;
+ addEventListener('touchstart',e=>{const t=e.touches[0];ok=e.touches.length===1&&!document.documentElement.classList.contains('lock')&&!!e.target.closest('#model,#deals,#clients');x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+ addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;
+   if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy)&&Date.now()-t0<900)setCo(co+(dx<0?1:-1))},{passive:true});}
 
 /* ---- data lanes (illustration) ---- */
 const LN=[['General ledger and ERP','#c4a47c'],['Bank feeds','#8f9d6e'],['AP and AR subledgers','#7f93ad'],['Billing and CRM','#a89f91']];
@@ -847,6 +899,8 @@ const st={};
 function readScroll(){for(const k in secs)st[k]=meas(secs[k]);
   const vh=innerHeight;let on='';navA.forEach(a=>{const r=document.querySelector(a.getAttribute('href')).getBoundingClientRect();if(r.top<vh*.5&&r.bottom>vh*.5)on=a.getAttribute('href')});
   navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')===on));
+  let im=false;for(const k of ['model','deals','data','clients']){const r=secs[k].getBoundingClientRect();if(r.top<vh*.5&&r.bottom>vh*.5)im=true}
+  document.body.classList.toggle('inmod',im);
   const build=cl(st.model.lp*1.15,0,1),yi=cl(Math.ceil(build*4)-1,0,3);
   [...$('yrs').children].forEach((s,i)=>s.classList.toggle('on',i===yi));
   [...$('mrows').children].forEach((r,k)=>{const v=MET[k][1][yi],b=r.querySelector('b');b.textContent=fb(v);b.classList.toggle('neg',v!==null&&v<0)});
@@ -874,19 +928,20 @@ function bar(col){const g=new T.Group(),c=new T.Color(col);
   const l=new T.LineSegments(edg,new T.LineBasicMaterial({color:c,transparent:true,opacity:.9}));
   g.add(m,l);g.userData={m,l};return g}
 const fade=(g,o)=>{g.userData.m.material.opacity=.14*o;g.userData.l.material.opacity=.9*o;g.visible=o>.01};
-/* model group: WBA results */
-const model=new T.Group();root.add(model);
-const grid=new T.GridHelper(40,40,0x3a3a3c,0x1f1f21);grid.material.transparent=true;model.add(grid);
-const MB=[];
-MET.forEach((m,k)=>m[1].forEach((v,i)=>{const b=bar(m[2]);b.position.set((i-1.5)*1.4,0,(k-1.5)*1.15);model.add(b);MB.push({b,i,h:v===null?0:v*m[3]})}));
-const lg=new T.BufferGeometry();lg.setAttribute('position',new T.BufferAttribute(new Float32Array(12),3));
-const line=new T.Line(lg,new T.LineBasicMaterial({color:0xc4a47c,transparent:true}));model.add(line);
-/* bridge group: FY24 GAAP to adjusted */
-const bridge=new T.Group();root.add(bridge);const BB=[];let run=0;const BH=3.4/14.076;
-BR.forEach((b,i)=>{const g=bar(b[2]==='t'&&b[1]<0?'#c0715a':BC[b[2]]);let base,h;
-  if(b[2]==='t'){base=0;h=b[1];run=b[1]}else{base=run;h=b[1];run+=b[1]}
-  g.position.set((i-3.5)*.95,base*BH,0);g.scale.x=g.scale.z=1.1;bridge.add(g);BB.push({g,h:h*BH,i})});
-const bline=new T.Mesh(new T.PlaneGeometry(8.4,.012),new T.MeshBasicMaterial({color:0x8e8e93}));bridge.add(bline);
+/* model groups: one per company, inside a shared wrapper with the floor grid */
+const mwrap=new T.Group();root.add(mwrap);
+const grid=new T.GridHelper(40,40,0x3a3a3c,0x1f1f21);grid.material.transparent=true;mwrap.add(grid);
+const MG=COS.map(c=>{const g=new T.Group();mwrap.add(g);const MB=[],n=c.met.length;
+  c.met.forEach((m,k)=>m[1].forEach((v,i)=>{const b=bar(m[2]);b.position.set((i-1.5)*1.4,0,(k-(n-1)/2)*1.15);g.add(b);MB.push({b,i,h:v===null?0:v*m[3]})}));
+  const lg=new T.BufferGeometry();lg.setAttribute('position',new T.BufferAttribute(new Float32Array(12),3));
+  const line=new T.Line(lg,new T.LineBasicMaterial({color:0xc4a47c,transparent:true}));g.add(line);return{g,MB,lg,line}});
+/* bridge groups: one per company */
+const bwrap=new T.Group();root.add(bwrap);
+const BG=COS.map(c=>{const g=new T.Group();bwrap.add(g);const BB=[];let run=0;const n=c.br.length;
+  c.br.forEach((b,i)=>{const x=bar(bcol(b));let base,h;
+    if(b[2]==='t'){base=0;h=b[1];run=b[1]}else{base=run;h=b[1];run+=b[1]}
+    x.position.set((i-(n-1)/2)*.95,base*c.bh,0);x.scale.x=x.scale.z=1.1;g.add(x);BB.push({g:x,h:h*c.bh,i})});
+  const bline=new T.Mesh(new T.PlaneGeometry(n*1.05,.012),new T.MeshBasicMaterial({color:0x8e8e93,transparent:true}));g.add(bline);return{g,BB,bline}});
 /* particles */
 const N=innerWidth<700?800:1400;const P=new Float32Array(N*3),CO=new Float32Array(N*3),D=[];
 const LC=LN.map(l=>new T.Color(l[1]));
@@ -909,19 +964,24 @@ function frame(now){const t=RM?0:(now-t0)/1000;const build=readScroll();
   C.position.set(0,port?5:3.8,port?20:13);C.lookAt(0,port?.6:1.2,0);
   /* model: comes up, builds, bobs, then moves up and away */
   const my=sv('my',(port?2.8:1.4)-(1-M.en)*1.2+M.ex*10+Math.sin(M.lp*Math.PI*2)*.4,.12);
-  model.position.set(sv('mx',wide?2.6:0,.1),my,0);
-  model.rotation.y=-.7+M.lp*1.5+t*.03;model.rotation.x=.08;
+  mwrap.position.set(sv('mx',wide?2.6:0,.1),my,0);
   const mo=sv('mo',cl(1.2-M.ex*1.6,0,1),.12);grid.material.opacity=.8*mo;
-  MB.forEach(o=>{const f=ease(cl(build*4-o.i,0,1));const pulse=.05+.04*Math.sin(t*2+o.i+o.b.position.z);
-    o.b.scale.y=o.h===0?.001:(f<.02?pulse:f*o.h);fade(o.b,o.h===0?0:mo)});
-  const lp=lg.attributes.position.array;for(let i=0;i<4;i++){const o=MB[i];lp[i*3]=o.b.position.x;lp[i*3+1]=o.b.scale.y+.03;lp[i*3+2]=o.b.position.z}
-  lg.attributes.position.needsUpdate=true;line.material.opacity=mo*cl(build*1.5,0,1);
+  grid.rotation.y=-.7+M.lp*1.5+t*.03;grid.rotation.x=.08;
+  MG.forEach((G,c)=>{const off=sv('mof'+c,(c-co)*7,.09),w=cl(1-Math.abs(off)/7,0,1),o=mo*w;
+    G.g.position.x=off;G.g.rotation.y=-.7+M.lp*1.5+t*.03;G.g.rotation.x=.08;G.g.visible=o>.01;
+    G.MB.forEach(q=>{const f=ease(cl(build*4-q.i,0,1));const pulse=.05+.04*Math.sin(t*2+q.i+q.b.position.z);
+      q.b.scale.y=q.h===0?.001:(f<.02?pulse:f*q.h);fade(q.b,q.h===0?0:o)});
+    const lp=G.lg.attributes.position.array;for(let i=0;i<4;i++){const q=G.MB[i];lp[i*3]=q.b.position.x;lp[i*3+1]=q.b.scale.y+.03;lp[i*3+2]=q.b.position.z}
+    G.lg.attributes.position.needsUpdate=true;G.line.material.opacity=o*cl(build*1.5,0,1)});
   /* bridge: moves in from below as the model leaves, builds bar by bar, then moves up */
   const by=sv('by',(port?3.8:2.4)-(1-B.en)*8+B.ex*11,.12);
-  bridge.position.set(sv('bx',wide?2.4:0,.1),by,0);bridge.rotation.y=-.4+B.lp*.6+t*.02;
-  const bo=cl(B.en*1.4,0,1)*cl(1-B.ex*1.5,0,1);const bn=cl(B.lp*1.2,0,1)*BR.length;
-  BB.forEach(o=>{const f=ease(cl(bn-o.i,0,1));o.g.scale.y=f>0?f*o.h:.001;fade(o.g,f>0?bo:0)});
-  bline.material.opacity=bo;bline.material.transparent=true;bline.visible=bo>.01;
+  bwrap.position.set(sv('bx',wide?2.4:0,.1),by,0);
+  const bo=cl(B.en*1.4,0,1)*cl(1-B.ex*1.5,0,1);
+  BG.forEach((G,c)=>{const off=sv('bof'+c,(c-co)*8,.09),w=cl(1-Math.abs(off)/8,0,1),o=bo*w;
+    G.g.position.x=off;G.g.rotation.y=-.4+B.lp*.6+t*.02;G.g.visible=o>.01;
+    const bn=cl(B.lp*1.2,0,1)*G.BB.length;
+    G.BB.forEach(q=>{const f=ease(cl(bn-q.i,0,1));q.g.scale.y=f>0?f*q.h:.001;fade(q.g,f>0?o:0)});
+    G.bline.material.opacity=o;G.bline.visible=o>.01});
   /* particles: cloud, data lanes, slide ring, answer core */
   const ws=sv('ws',pres(Dd),.1),wr=sv('wr',pres(K),.08),wk=sv('wk',pres(Q),.08);
   const wc=Math.max(0,1-ws-wr-wk);const gate=6-Dd.lp*11;const cxs=wide?2.6:0,cy0=port?3:2;
