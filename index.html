@@ -52,11 +52,16 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .who.xh{gap:16px;margin-bottom:6px}.who.xh .face{width:56px;height:56px}.who.xh h2{margin:0}
 .face{flex:none;width:clamp(52px,6vw,80px);height:clamp(52px,6vw,80px);border-radius:50%;object-fit:cover;border:1px solid var(--line);box-shadow:0 0 0 3px #000,0 0 0 4px rgba(196,164,124,.4)}
 .hero h1{font-size:clamp(52px,9vw,112px);line-height:.98;letter-spacing:-.04em}
-.meta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);max-width:1100px}
+.meta{display:grid;grid-template-columns:minmax(0,1fr);gap:20px 48px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);max-width:1100px}
 .hero .role{font-size:clamp(17px,1.8vw,20px);color:var(--dim)}
 .hero .role b{font-weight:600;color:var(--ink)}
-.skills{list-style:none;margin:0;padding:0;font-size:15px}
-.skills li{padding:8px 0;border-bottom:1px solid var(--line)}
+.skills{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skills li{flex:1 1 auto;padding:14px 22px;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);text-align:center;white-space:nowrap}
+.skills li+li{border-left:1px solid var(--line)}
+.skills li:first-child{padding-left:0;text-align:left}.skills li:last-child{padding-right:0;text-align:right}
+@media(max-width:760px){.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .skills li,.skills li:first-child,.skills li:last-child{padding:12px 10px;text-align:left;white-space:normal;letter-spacing:.12em}
+ .skills li+li{border-left:0}.skills li:nth-child(even){border-left:1px solid var(--line)}.skills li:nth-child(n+3){border-top:1px solid var(--line)}}
 .skills li span{color:var(--dim)}
 .skills a{color:var(--ink);text-decoration:none;display:block;min-height:32px;line-height:32px}
 .skills a:hover{color:var(--ac)}
