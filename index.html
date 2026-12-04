@@ -37,6 +37,8 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .links a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ac)}
 .band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .hero{min-height:100svh;display:grid;align-content:end;padding-bottom:clamp(48px,10vh,112px)}
+.who{display:flex;align-items:center;gap:clamp(14px,2vw,24px)}
+.face{flex:none;width:clamp(52px,6vw,80px);height:clamp(52px,6vw,80px);border-radius:50%;object-fit:cover;border:1px solid var(--line);box-shadow:0 0 0 3px #000,0 0 0 4px rgba(79,195,183,.35)}
 .hero h1{font-size:clamp(52px,9vw,112px);line-height:.98;letter-spacing:-.04em}
 .meta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 48px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);max-width:1100px}
 .hero .role{font-size:clamp(17px,1.8vw,20px);color:var(--dim)}
@@ -209,7 +211,7 @@ html.lock{overflow:hidden}
 </nav>
 <main id="top">
   <section class="band hero">
-    <h1>Cohen Smith</h1>
+    <div class="who"><img class="face" src="headshot.jpg" alt="Cohen Smith" width="80" height="80" decoding="async"><h1>Cohen Smith</h1></div>
     <div class="meta">
       <p class="role"><b>Associate in CFO advisory, based in Chicago.</b> I work where financial analysis meets economics, and I build AI tools that get to the answer faster.</p>
       <ul class="skills"><li>Financial analysis</li><li>Economics</li><li>Modeling in Excel</li><li>AI tools built on Claude</li></ul>
