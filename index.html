@@ -123,6 +123,77 @@ nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:16px
 .srcs ol{margin:8px 0 0;padding-left:20px}
 .srcs li{margin:4px 0;overflow-wrap:anywhere}
 footer{padding:24px max(5vw,16px) max(24px,env(safe-area-inset-bottom));color:var(--dim);font-size:13px;border-top:1px solid var(--line);background:var(--bg)}
+html.lock{overflow:hidden}
+.reader{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);opacity:0;visibility:hidden;transition:transform .6s cubic-bezier(.2,.7,.1,1),opacity .35s,visibility 0s .6s;outline:none}
+.reader.open{transform:none;opacity:1;visibility:visible;transition:transform .6s cubic-bezier(.2,.7,.1,1),opacity .3s}
+.rbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);padding-top:max(8px,env(safe-area-inset-top));background:rgba(0,0,0,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.rbar .t{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.close{margin-left:auto;flex:none;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:4px;background:#1c1c1e;color:var(--ink);font:500 14px "Google Sans","Segoe UI",Roboto,sans-serif;cursor:pointer}
+.close:hover{border-color:var(--ink)}
+.close:focus-visible,.toc a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
+.rwrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.rhero{padding:clamp(56px,10vw,128px) 0 40px;border-bottom:1px solid var(--line)}
+.rhero h1{font-size:clamp(44px,7.5vw,96px);font-weight:400;line-height:1;letter-spacing:-.045em;margin-top:10px}
+.dek{font-size:clamp(18px,2vw,24px);color:var(--dim);max-width:30em;margin-top:22px;line-height:1.45}
+.by{margin-top:28px;font-size:14px;color:var(--dim)}.by b{color:var(--ink);font-weight:500}
+.kfig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:32px 0;border-bottom:1px solid var(--line)}
+.kfig.three{grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 0;margin-top:20px;border-top:1px solid var(--line)}
+.kfig b{display:block;font-size:clamp(28px,3.6vw,44px);font-weight:400;letter-spacing:-.03em;line-height:1.1;white-space:nowrap}
+.kfig.three b{font-size:clamp(24px,3vw,34px)}
+.kfig .neg b{color:var(--neg)}.kfig span{display:block;font-size:14px;color:var(--dim);margin-top:4px}
+.rbody{display:grid;grid-template-columns:200px minmax(0,1fr);gap:64px;padding:56px 0 64px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px}
+.toc a{display:block;padding:10px 0 10px 14px;border-left:2px solid var(--line);color:var(--dim);text-decoration:none;transition:color .2s,border-color .2s}
+.toc a:hover{color:var(--ink)}.toc a.on{color:var(--ink);border-color:var(--ac)}
+.toc a small{display:block;font-size:12px;color:var(--ac)}
+.rart{max-width:720px}
+.rart>section{padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--line);scroll-margin-top:84px}
+.rart>section:last-child{border:0;margin-bottom:0}
+.part{font-size:14px;font-weight:500;color:var(--ac)}
+.rart h2{font-size:clamp(28px,3.4vw,42px);margin:8px 0 22px}
+.rart h3{font-size:19px;font-weight:500;margin:32px 0 6px;letter-spacing:-.01em}
+.rart p,.rart ul{color:#d1d1d6;font-size:17px;line-height:1.7}
+.rart p{margin-top:12px}
+.rart ul{margin:10px 0 0;padding-left:20px}.rart li{margin:7px 0}.rart li::marker{color:var(--ac)}
+.rart li b,.rart p b{color:var(--ink);font-weight:500}
+.short{background:#1c1c1e;border:1px solid var(--line);border-left:3px solid var(--ac);border-radius:4px;padding:18px 22px;font-size:19px;line-height:1.55;color:var(--ink)}
+.short span{display:block;color:var(--ac);font-size:13px;font-weight:500;margin-bottom:6px}
+.q{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:16px;line-height:1.6}.q b{color:var(--ink);font-weight:500}
+.tl{list-style:none;padding:0;margin:24px 0 0;border-left:1px solid var(--line)}
+.tl li{position:relative;padding:0 0 20px 24px;margin:0;color:#d1d1d6;font-size:16px;line-height:1.55}
+.tl li::before{content:"";position:absolute;left:-4px;top:7px;width:7px;height:7px;background:var(--ac)}
+.tl li.neg::before{background:var(--neg)}
+.tl time{display:block;font-size:13px;font-weight:500;color:var(--dim);margin-bottom:2px}
+.cap{margin-top:22px;border-top:1px solid var(--ink)}
+.cap div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--dim)}
+.cap i{display:block;height:10px;background:var(--ac);transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.1,1) .15s}
+.cap div:nth-child(3) i{background:var(--ac2)}
+.in .cap i,.cap.in i{transform:scaleX(var(--w))}
+.cap b{color:var(--ink);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.vs div{background:#1c1c1e;border:1px solid var(--line);border-radius:4px;padding:18px}
+.vs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.vs .neg b{color:var(--neg)}.vs span{display:block;font-size:14px;color:var(--dim);margin-top:6px}
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;counter-reset:l}
+.lessons div{background:#1c1c1e;border:1px solid var(--line);border-radius:4px;padding:20px;counter-increment:l}
+.lessons div::before{content:counter(l,decimal-leading-zero);display:block;font-size:13px;font-weight:500;color:var(--ac);margin-bottom:10px}
+.lessons b{display:block;color:var(--ink);font-weight:500;font-size:17px;line-height:1.35}
+.lessons p{font-size:15px;line-height:1.6;color:var(--dim);margin-top:8px}
+.take{margin-top:28px;font-size:clamp(20px,2.4vw,26px);line-height:1.4;color:var(--ink);letter-spacing:-.015em}
+.rsrc{padding:32px 0 max(48px,env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+.rsrc ol{margin:8px 0 0;padding-left:20px}.rsrc li{margin:5px 0;overflow-wrap:anywhere}
+.rsrc p{max-width:46em;margin-top:16px;line-height:1.6}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.1,1)}
+.rv.in{opacity:1;transform:none}
+.head .btn{margin-top:16px}
+.slide .btn{justify-self:start}
+.card li a{color:var(--ink);text-decoration:none;display:block}
+.card li a span{color:var(--ac)}
+.card li a:hover{color:var(--ac)}
+@media(max-width:900px){.rbody{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}.toc{display:none}.kfig{grid-template-columns:repeat(2,minmax(0,1fr))}.lessons,.vs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kfig.three{grid-template-columns:minmax(0,1fr)}.rart p,.rart ul{font-size:16px}.cap div{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4em;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.cap i{transform:scaleX(var(--w))}.reader{transform:none}}
 @media(max-width:900px){.stage{align-items:flex-end;padding-bottom:max(16px,env(safe-area-inset-bottom))}.panel{width:100%;padding:20px}.grid{grid-template-columns:minmax(0,1fr);gap:8px}.meta{grid-template-columns:minmax(0,1fr)}.prev{left:8px}.next{right:8px}.arrow{top:auto;bottom:12px;transform:none;width:44px;height:44px}}
 @media(max-width:600px){.links a{font-size:13px;padding:0 8px}.mark span.nm{display:none}.slide{min-height:460px;padding-bottom:76px}.row{font-size:14px}.panel h2{font-size:22px}.panel .note{display:none}.hide-s{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -181,7 +252,7 @@ footer{padding:24px max(5vw,16px) max(24px,env(safe-area-inset-bottom));color:va
   </section>
 
   <section class="band case" id="case" data-s="case">
-    <div class="head"><div><div class="eyebrow">Case-study storytelling</div><h2>Walgreens and VillageMD</h2></div><p>A teardown of Walgreens' bet on primary care, written for CFOs: what was bought, what it cost, and what went wrong.</p></div>
+    <div class="head"><div><div class="eyebrow">Case-study storytelling</div><h2>Walgreens and VillageMD</h2></div><div><p>A teardown of Walgreens' bet on primary care, written for CFOs: what was bought, what it cost, and what went wrong.</p><a class="btn" href="#read">Read the full case study</a></div></div>
     <div class="viewer">
       <div class="track" id="track" tabindex="0" aria-label="Case study slides"></div>
       <button class="arrow prev" id="prev" aria-label="Previous slide">&#8592;</button>
@@ -212,7 +283,7 @@ footer{padding:24px max(5vw,16px) max(24px,env(safe-area-inset-bottom));color:va
           <h3 class="t">Education</h3>
           <ul><li>B.A., Economics<span>University of Manitoba</span></li></ul>
           <h3 class="t" style="margin-top:20px">Working on</h3>
-          <ul><li>Walgreens and VillageMD case study<span>A full teardown of the deal, from rationale to write-down</span></li><li>CFA Program<span>Studying for Level I</span></li></ul>
+          <ul><li><a href="#read">Walgreens and VillageMD case study<span>Read the full teardown, from rationale to write-down</span></a></li><li>CFA Program<span>Studying for Level I</span></li></ul>
         </div>
       </div>
     </div>
@@ -234,7 +305,173 @@ footer{padding:24px max(5vw,16px) max(24px,env(safe-area-inset-bottom));color:va
     </div>
   </section>
 </main>
-<footer>Cohen Smith, Chicago. Walgreens figures are from the public sources listed above.</footer>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rtitle" tabindex="-1">
+  <div class="rbar"><span class="t">Case study: Walgreens and VillageMD</span><button class="close" id="rclose" type="button">Close</button><i class="prog" id="rprog"></i></div>
+  <div class="rwrap">
+    <header class="rhero rv">
+      <div class="eyebrow">Case study, written for CFOs</div>
+      <h1 id="rtitle">Walgreens and VillageMD</h1>
+      <p class="dek">How a $5.2B bet on doctors inside drugstores became a $12.4B write-down, and what a finance leader should take from it.</p>
+      <p class="by"><b>Cohen Smith</b> &nbsp;·&nbsp; Independent analysis of public filings and news reporting &nbsp;·&nbsp; December 2026</p>
+    </header>
+    <div class="kfig rv">
+      <div><b>$5.2B</b><span>for control of VillageMD, 2021</span></div>
+      <div><b>$3.5B</b><span>more for Summit Health, 2022</span></div>
+      <div class="neg"><b>$12.4B</b><span>goodwill impairment, Q2 FY24</span></div>
+      <div class="neg"><b>160</b><span>clinic closures planned by March 2024</span></div>
+    </div>
+    <div class="rbody">
+      <nav class="toc" aria-label="Case study parts">
+        <a href="#read" data-go="r-time" class="on"><small>Overview</small>Timeline</a>
+        <a href="#read" data-go="r-p1"><small>Part 1</small>The deal</a>
+        <a href="#read" data-go="r-p2"><small>Part 2</small>Valuation and structure</a>
+        <a href="#read" data-go="r-p3"><small>Part 3</small>Integration</a>
+        <a href="#read" data-go="r-p4"><small>Part 4</small>Write-downs and exit</a>
+        <a href="#read" data-go="r-p5"><small>Part 5</small>CFO lessons</a>
+      </nav>
+      <div class="rart">
+        <section id="r-time" class="rv">
+          <div class="part">Overview</div>
+          <h2>Six years, start to finish</h2>
+          <ol class="tl">
+            <li><time>July 2020</time>Walgreens pledges a $1 billion investment in VillageMD, a Chicago-based primary care company.</li>
+            <li><time>October 2021</time>Walgreens invests $5.2 billion, raising its stake from 30% to 63% and taking control.</li>
+            <li><time>November 2022</time>VillageMD agrees to buy Summit Health-CityMD in a deal valued at about $8.9 billion. Walgreens puts in $3.5 billion.</li>
+            <li class="neg"><time>Fall 2023</time>Walgreens says it will close 60 underperforming clinics as part of a cost-cutting plan.</li>
+            <li class="neg"><time>March 2024</time>Walgreens records a $12.4 billion goodwill impairment on VillageMD, $5.8 billion of it charged to Walgreens, and plans 160 closures.</li>
+            <li class="neg"><time>April 2025</time>A further impairment of about $3 billion on VillageMD, $1.9 billion of it charged to Walgreens.</li>
+            <li><time>March to August 2025</time>Walgreens agrees to be taken private by Sycamore Partners. VillageMD is separated from Walgreens after the buyout.</li>
+            <li class="neg"><time>December 2026</time>VillageMD agrees to sell substantially all of its clinics to five buyers, including NewYork-Presbyterian and Northwell Health.</li>
+          </ol>
+        </section>
+
+        <section id="r-p1" class="rv">
+          <div class="part">Part 1</div>
+          <h2>The deal and the strategic rationale</h2>
+          <p class="short"><span>The short version</span>Walgreens wanted to turn its drugstores into places people go for care, and bought control of a primary care operator to do it.</p>
+          <h3>The setup</h3>
+          <p>Walgreens Boots Alliance ran a retail pharmacy business under pressure from shrinking front-of-store margins and tighter prescription reimbursement. Management's answer was to become a healthcare provider: put doctors next to the pharmacy counter, let them write prescriptions, and bring more traffic into the store.</p>
+          <h3>The transaction</h3>
+          <ul>
+            <li><b>2020:</b> Walgreens pledged $1 billion to VillageMD, a value-based primary care company.</li>
+            <li><b>October 2021:</b> a $5.2 billion investment raised Walgreens' stake from 30% to 63%.</li>
+            <li><b>Structure:</b> VillageMD stayed a standalone company with its own board and management, and planned an IPO for 2022.</li>
+            <li><b>Scale at announcement:</b> VillageMD ran more than 230 practices in 15 markets, 52 of them co-branded with Walgreens.</li>
+          </ul>
+          <h3>The thesis</h3>
+          <ul>
+            <li>600 Village Medical at Walgreens practices in more than 30 markets by 2025, and 1,000 by 2027.</li>
+            <li>More than half of them in medically underserved communities.</li>
+          </ul>
+          <p class="q"><b>The CFO question.</b> Walgreens was committing capital to a fast rollout before the economics of a single co-located clinic were proven. How should the price, the structure and the stage gates have been framed?</p>
+        </section>
+
+        <section id="r-p2" class="rv">
+          <div class="part">Part 2</div>
+          <h2>Valuation and how Walgreens paid</h2>
+          <p class="short"><span>The short version</span>Walgreens paid for control in 2021, then funded a second, larger bet a year later, before the clinic model had shown it could make money.</p>
+          <h3>Capital committed, step by step</h3>
+          <div class="cap">
+            <div><span>July 2020</span><i style="--w:.19"></i><b>$1.0B</b></div>
+            <div><span>October 2021</span><i style="--w:1"></i><b>$5.2B</b></div>
+            <div><span>November 2022</span><i style="--w:.67"></i><b>$3.5B</b></div>
+          </div>
+          <h3>Step 2: the Summit Health-CityMD roll-up</h3>
+          <ul>
+            <li>VillageMD agreed to buy Summit Health-CityMD in a deal valued at about $8.9 billion.</li>
+            <li>Walgreens invested $3.5 billion through an even mix of debt and equity.</li>
+            <li>Cigna's Evernorth also invested and became a minority owner, and Walgreens' stake settled at about 53%.</li>
+          </ul>
+          <h3>What a CFO should be asking about the structure</h3>
+          <ul>
+            <li><b>Price versus proof.</b> Control was bought on a rollout plan, not on proven profit per clinic.</li>
+            <li><b>Stage gating.</b> Capital went in large steps rather than being tied to clinic-level milestones.</li>
+            <li><b>Exit dependency.</b> The IPO plan meant the price relied on public markets Walgreens did not control.</li>
+            <li><b>Consolidation.</b> As the consolidating shareholder, Walgreens carried VillageMD's losses and goodwill on its own books.</li>
+          </ul>
+          <p class="q"><b>The CFO question.</b> Once the capital was in, where did performance split from the plan?</p>
+        </section>
+
+        <section id="r-p3" class="rv">
+          <div class="part">Part 3</div>
+          <h2>Integration and where performance fell short</h2>
+          <p class="short"><span>The short version</span>By 2023 the health care business was losing money faster than the rollout could scale, and Walgreens began pulling back.</p>
+          <div class="vs">
+            <div><b>600 by 2025</b><span>co-located practices in the plan</span></div>
+            <div class="neg"><b>200+ by 2023</b><span>opened, well short of that pace</span></div>
+          </div>
+          <h3>What happened</h3>
+          <ul>
+            <li>Walgreens' health care division reported $1.73 billion in operating losses in 2023.</li>
+            <li>In fall 2023, Walgreens said it would close 60 underperforming clinics as part of a cost-cutting plan.</li>
+            <li>After a weak second quarter of fiscal 2024, planned closures grew to 160, with 140 already closed.</li>
+          </ul>
+          <h3>Why the model struggled, as reported</h3>
+          <ul>
+            <li>Store footprints limited where full practices could fit.</li>
+            <li>Clinicians were hard to recruit and keep.</li>
+            <li>The network scaled before each clinic was profitable.</li>
+          </ul>
+          <p class="q"><b>The CFO question.</b> What did the write-downs reveal about how the deal was valued in the first place?</p>
+        </section>
+
+        <section id="r-p4" class="rv">
+          <div class="part">Part 4</div>
+          <h2>Write-downs and exit</h2>
+          <p class="short"><span>The short version</span>About two and a half years after taking control, Walgreens wrote off most of the goodwill, which is the clearest sign the 2021 price assumed growth that never came.</p>
+          <h3>One event, three numbers</h3>
+          <p>Coverage of the fiscal second quarter of 2024 quotes three figures. They describe the same write-down at different levels.</p>
+          <div class="kfig three">
+            <div class="neg"><b>$12.4B</b><span>goodwill impairment, before tax</span></div>
+            <div class="neg"><b>$5.8B</b><span>charged to Walgreens, after tax and minority interest</span></div>
+            <div class="neg"><b>~$5.9B</b><span>Walgreens' net loss for the quarter</span></div>
+          </div>
+          <h3>Then a second write-down, and an exit</h3>
+          <ul>
+            <li>In fiscal Q2 2025, Walgreens took a further $3 billion non-cash impairment on VillageMD goodwill and other assets, $1.9 billion of it attributable to Walgreens.</li>
+            <li>In March 2025, Walgreens agreed to be taken private by Sycamore Partners. VillageMD was separated from Walgreens in August 2025.</li>
+            <li>In December 2026, VillageMD agreed to sell substantially all of its urgent care, primary care and multi-specialty facilities to five buyers.</li>
+          </ul>
+          <h3>What the write-down says about the price</h3>
+          <ul>
+            <li>Goodwill is what a buyer pays above the fair value of identifiable assets. A write-off this large means most of the price was for future growth.</li>
+            <li>The impairment followed falling value against the carrying amount, not a one-off event, which suggests the assumptions on clinic ramp-up and reimbursement did not hold.</li>
+          </ul>
+          <p class="q"><b>The CFO question.</b> Knowing what we know now, what should a finance leader have done differently?</p>
+        </section>
+
+        <section id="r-p5" class="rv">
+          <div class="part">Part 5</div>
+          <h2>CFO lessons</h2>
+          <p class="short"><span>The short version</span>The deal failed less on strategy than on sequencing: control capital, then follow-on capital, before one clinic had proven it made money.</p>
+          <div class="lessons">
+            <div><b>Prove unit economics before scaling capital.</b><p>Gate big commitments on clinic-level results, like cohort profitability and time to break-even, not on a rollout target. A 600-clinic plan is a growth story. A profitable first 50 is evidence.</p></div>
+            <div><b>Tie follow-on capital to milestones.</b><p>The $3.5 billion for Summit came about a year after control, while the core model was unproven. Staged tranches with conditions keep the option to stop.</p></div>
+            <div><b>Test the price against the exit, not just the entry.</b><p>A planned IPO meant the price leaned on public-market appetite. Ask what the stake is worth if that window closes, and size the deal so that case is survivable.</p></div>
+            <div><b>Separate the story from the financial case.</b><p>Turning drugstores into care destinations was a coherent strategy. It still needed a model showing profit per clinic.</p></div>
+            <div><b>Watch the constraints a model is silent on.</b><p>Clinician hiring, store footprints and reimbursement were the real limits. Part of the job is asking what the model leaves out.</p></div>
+            <div><b>Treat goodwill as a bet that gets graded.</b><p>Track the drivers that justified the price every quarter, so an impairment never comes as a surprise.</p></div>
+          </div>
+          <p class="take">The pattern in failed deals: paying today for growth that has to happen later, with no way to stop paying if it doesn't.</p>
+          <p class="q">These lessons are my own analysis, drawn from the facts in Parts 1 to 4.</p>
+        </section>
+      </div>
+    </div>
+    <div class="rsrc">Sources
+      <ol>
+        <li><a href="https://www.healthcaredive.com/news/walgreens-doubles-stake-in-provider-network-villagemd-with-52b-investment/608229/">Healthcare Dive, Walgreens doubles stake in VillageMD with $5.2B investment (October 2021)</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1618921/000119312522278642/d419473dex991.htm">VillageMD and Summit Health-CityMD announcement, filed with the SEC (November 2022)</a></li>
+        <li><a href="https://www.sec.gov/Archives/edgar/data/1618921/000119312524237203/d870298dex991.htm">Walgreens Boots Alliance, fiscal 2024 earnings release (SEC Form 8-K)</a></li>
+        <li><a href="https://www.healthcaredive.com/news/walgreens-villagemd-impairment-charge-second-quarter/711598/">Healthcare Dive, Walgreens takes VillageMD impairment charge (March 2024)</a></li>
+        <li><a href="https://www.aha.org/aha-center-health-innovation-market-scan/2024-04-09-walgreens-shutters-160-villagemd-clinics-after-6-billion-loss">American Hospital Association, Walgreens shutters 160 VillageMD clinics (April 2024)</a></li>
+        <li><a href="https://www.forbes.com/sites/brucejapsen/2025/04/08/walgreens-reports-28-billion-loss-as-private-equity-preps-takeover/">Forbes, Walgreens reports $2.8 billion loss as private equity preps takeover (April 2025)</a></li>
+        <li><a href="https://www.healthcaredive.com/news/villagemd-sells-substantially-all-clinics-in-final-walgreens-breakup/875995/">Healthcare Dive, VillageMD sells substantially all clinics (December 2026)</a></li>
+      </ol>
+      <p>Independent analysis of public information, written as a personal project. It isn't connected to any employer or client work, and it isn't investment advice.</p>
+    </div>
+  </div>
+</div>
+<footer>Cohen Smith, Chicago. Walgreens figures are from the public sources listed above and in the case study.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -267,11 +504,12 @@ $('drows').innerHTML=LN.map(l=>`<div class="row"><i class="key" style="backgroun
 
 /* ---- case slides (sources 1 to 4) ---- */
 const SL=[
-`<div class="tag">Case study</div><h3>Walgreens and VillageMD: a bet on primary care</h3><p>By Cohen Smith</p>`,
-`<div class="tag">The deal</div><h3>Walgreens takes control of VillageMD</h3><div class="figs"><div><b>$5.2B</b><span>added in October 2021</span></div><div><b>30% to 63%</b><span>Walgreens' stake</span></div><div><b>1,000</b><span>clinics targeted by 2027</span></div></div><p class="src">Source 3. Walgreens had first pledged $1B in July 2020.</p>`,
-`<div class="tag">Doubling down</div><h3>VillageMD buys Summit Health</h3><div class="figs"><div><b>~$9B</b><span>deal, announced November 2022</span></div><div><b>$3.5B</b><span>from Walgreens, half debt, half equity</span></div><div><b>~53%</b><span>Walgreens' stake afterwards</span></div></div><p class="src">Source 4. Cigna's Evernorth joined as a minority owner.</p>`,
-`<div class="tag">The result</div><h3>Sales grew, value did not</h3><div class="figs"><div><b>$1.8B to $8.3B</b><span>U.S. Healthcare sales, FY22 to FY24</span></div><div class="neg"><b>$12.4B</b><span>VillageMD goodwill impairment, Q2 FY24</span></div><div class="neg"><b>$5.8B</b><span>of it charged to Walgreens</span></div></div><p class="src">Sources 1, 2. The $5.8B is net of tax and minority interest.</p>`,
-`<div class="tag">Lessons for CFOs</div><h3>Price the execution risk, not just the thesis</h3><p>Model the downside before the announcement, tie each new dollar of capital to milestones already met, and set the point at which a strategic bet has stopped paying for itself.</p><p class="src">Placeholder slides. The full deck goes here.</p>`];
+`<div class="tag">Case study</div><h3>Walgreens and VillageMD: a $5.2B bet on primary care</h3><p>An independent look at public filings and reporting, in five parts: the deal, the price, the rollout, the write-down and the lessons. By Cohen Smith.</p>`,
+`<div class="tag">Part 1 · The deal</div><h3>Walgreens takes control of VillageMD</h3><div class="figs"><div><b>$5.2B</b><span>invested, October 2021</span></div><div><b>30% to 63%</b><span>Walgreens' stake</span></div><div><b>1,000</b><span>clinics targeted by 2027</span></div></div><p class="src">Walgreens had first pledged $1B in July 2020.</p>`,
+`<div class="tag">Part 2 · Valuation and structure</div><h3>A second, larger bet a year later</h3><div class="figs"><div><b>~$8.9B</b><span>Summit Health-CityMD deal, November 2022</span></div><div><b>$3.5B</b><span>from Walgreens, half debt, half equity</span></div><div><b>~53%</b><span>Walgreens' stake afterwards</span></div></div><p class="src">Cigna's Evernorth joined as a minority owner.</p>`,
+`<div class="tag">Part 3 · Integration</div><h3>The rollout fell behind the plan</h3><div class="figs"><div><b>600</b><span>practices planned by 2025</span></div><div><b>200+</b><span>opened by 2023</span></div><div class="neg"><b>160</b><span>closures planned by March 2024</span></div></div><p class="src">Walgreens' health care division had $1.73B in operating losses in 2023.</p>`,
+`<div class="tag">Part 4 · Write-downs and exit</div><h3>Sales grew, value did not</h3><div class="figs"><div class="neg"><b>$12.4B</b><span>goodwill impairment, Q2 FY24</span></div><div class="neg"><b>$5.8B</b><span>of it charged to Walgreens</span></div><div class="neg"><b>$1.9B</b><span>more charged to Walgreens, Q2 FY25</span></div></div><p class="src">VillageMD agreed in December 2026 to sell substantially all of its clinics.</p>`,
+`<div class="tag">Part 5 · CFO lessons</div><h3>Prove one clinic before funding a thousand</h3><p>Gate capital on unit economics, tie follow-on money to milestones, and test the price against the exit as well as the entry.</p><a class="btn" href="#read">Read the full case study</a>`];
 $('track').innerHTML=SL.map((s,i)=>`<div class="slide" role="group" aria-label="Slide ${i+1} of ${SL.length}">${s}</div>`).join('');
 $('dots').innerHTML=SL.map((s,i)=>`<button aria-label="Go to slide ${i+1}"></button>`).join('');
 const tr=$('track'),dots=[...$('dots').children];
@@ -283,6 +521,25 @@ $('prev').onclick=()=>go(cur()-1);$('next').onclick=()=>go(cur()+1);
 dots.forEach((d,k)=>d.onclick=()=>go(k));
 tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
 sync();
+
+/* ---- full case study reader ---- */
+const rd=$('reader'),rp=$('rprog'),rsec=[...rd.querySelectorAll('.rart>section')],toc=[...rd.querySelectorAll('.toc a')];
+let lastFocus=null;
+const route=()=>{const o=location.hash==='#read',was=rd.classList.contains('open');
+  if(o&&!was){lastFocus=document.activeElement;rd.scrollTop=0;rd.classList.add('open');document.documentElement.classList.add('lock');setTimeout(()=>$('rclose').focus({preventScroll:true}),60)}
+  if(!o&&was){rd.classList.remove('open');document.documentElement.classList.remove('lock');if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}};
+const closeR=()=>{if(history.pushState)history.pushState('','',location.pathname+location.search);else location.hash='';route()};
+addEventListener('hashchange',route);
+$('rclose').onclick=closeR;
+rd.addEventListener('keydown',e=>{if(e.key==='Escape')closeR()});
+toc.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=$(a.dataset.go);if(t)rd.scrollTo({top:rd.scrollTop+t.getBoundingClientRect().top-72,behavior:RM?'auto':'smooth'})}));
+const rscroll=()=>{const m=Math.max(1,rd.scrollHeight-rd.clientHeight);rp.style.transform='scaleX('+cl(rd.scrollTop/m,0,1)+')';
+  let on=0;rsec.forEach((x,k)=>{if(x.getBoundingClientRect().top<innerHeight*.4)on=k});toc.forEach((a,k)=>a.classList.toggle('on',k===on))};
+rd.addEventListener('scroll',rscroll,{passive:true});
+const rvs=[...rd.querySelectorAll('.rv')];
+if('IntersectionObserver' in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{root:rd,threshold:.08});rvs.forEach(x=>io.observe(x))}
+else rvs.forEach(x=>x.classList.add('in'));
+route();
 
 /* ---- scroll measurement ---- */
 const secs={};document.querySelectorAll('[data-s]').forEach(s=>secs[s.dataset.s]=s);
